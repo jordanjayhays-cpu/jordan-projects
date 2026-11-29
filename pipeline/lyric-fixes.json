@@ -503,5 +503,39 @@
    "was": "白斩不戴 身体前者后求战 白底前者后求战",
    "now": "百战不殆。胜兵先胜而后求战，败兵先战而后求胜。"
   }
+ ],
+ "ren": [
+  {
+   "i": 0,
+   "was": "Run da 'y心中",
+   "now": "仁在心中，",
+   "why": "Whisper could not hear the Confucian chorus. The recovered Suno sheet has it verbatim from the Analects."
+  },
+  {
+   "i": 1,
+   "was": "Tiansya kway jen",
+   "now": "天下归真。"
+  },
+  {
+   "i": 2,
+   "was": "Yuso buyu mo siy uren",
+   "now": "己所不欲，勿施于人，"
+  },
+  {
+   "i": 3,
+   "was": "Na ay way fa",
+   "now": "大爱为法，"
+  },
+  {
+   "i": 4,
+   "was": "Wan si changco",
+   "now": "万世长存。"
+  },
+  {
+   "i": 11,
+   "was": "Virtual grows",
+   "now": "Virtue grows",
+   "why": "the line is about virtue, not virtual"
+  }
  ]
 }
