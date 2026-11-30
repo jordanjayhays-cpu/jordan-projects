@@ -40,10 +40,11 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "docs/audience/data/comments.csv"
+WORKING = ROOT / "docs/audience/data/raw/comments.csv"   # unredacted, gitignored
+SRC = ROOT / "docs/audience/data/comments.csv"            # published, sanitised
 DST = ROOT / "docs/audience/data/comments_categorized.csv"
 SUMMARY = ROOT / "docs/audience/data/summary.json"
-WITHHELD_PREFIX = "[comment is predominantly a lyric quotation"
+WITHHELD_MARK = "[comment "   # any withheld row starts with this
 
 
 def rx(*p):
@@ -90,7 +91,7 @@ ARGUES = rx(r"\bbecause\b", r"\bwhich (?:is|means)\b", r"\bthe (?:point|meaning|
 
 def is_quotation(text):
     t = text.strip()
-    if t.startswith(WITHHELD_PREFIX):
+    if t.startswith(WITHHELD_MARK):
         return True
     if len(t) < 60:
         return False
@@ -131,7 +132,7 @@ THEMES = [
     ("grief or loss", rx(r"\bpassed away\b", r"\bfuneral\b", r"\bdied\b", r"\bdeath\b",
                          r"\bsuicide\b", r"\bkilled (?:himself|herself|themselves)\b",
                          r"\blost (?:my|his|her|a|our) \w+", r"\bin memory\b",
-                         r"\bmiss (?:him|her|them|you)\b", r"\bcancer\b", r"\bhospice\b",
+                         r"\bmiss (?:him|her|them|you)\b", r"\b(?:beat|had|has|died of|lost \w+ to|fighting) cancer\b", r"\bhospice\b",
                          r"\bRIP\b", r"\banniversary of\b", r"\bgrie(?:f|ving)\b")),
     ("mental health", rx(r"\bdepress", r"\banxiet", r"\banxious\b", r"\bmental\b",
                          r"\btherap", r"\bsuicidal\b", r"\bself.?harm\b", r"\brock bottom\b",
@@ -139,7 +140,7 @@ THEMES = [
                          r"\bpanic attack\b", r"\bnumb\b", r"\bdark place\b")),
     ("addiction or recovery", rx(r"\bsober\b", r"\bsobriety\b", r"\brelapse", r"\baddict",
                                  r"\brehab\b", r"\boverdose\b", r"\bclean (?:for|since)\b",
-                                 r"\bquit (?:drinking|drugs)\b", r"\balcohol")),
+                                 r"\bquit (?:drinking|drugs)\b", r"\balcoholi", r"\bclean (?:from|off)\b")),
     ("loneliness or feeling unseen", rx(r"\balone\b", r"\blonel", r"\bmisunderstood\b",
                                         r"\bnobody (?:gets|understands|cares|knows)\b",
                                         r"\bno ?(?:one|body) to talk\b", r"\binvisible\b",
@@ -155,7 +156,7 @@ THEMES = [
     ("struggle and perseverance", rx(r"\bkeep (?:going|pushing|fighting)\b", r"\bdon'?t give up\b",
                                      r"\bgot me through\b", r"\bgetting through\b",
                                      r"\bsurviv", r"\bmade it out\b", r"\bstay strong\b",
-                                     r"\bhang in there\b", r"\bstruggl", r"\bhard times?\b",
+                                     r"\bhang in there\b", r"\b(?:i|we|my)\b[^.?!]{0,30}\bstruggl", r"\bhard times?\b",
                                      r"\bbeat (?:cancer|it|this)\b", r"\bpull(?:ed|ing) through\b")),
     ("time and the self that changed", rx(r"\byears? (?:ago|later|on)\b", r"\bback (?:in|then)\b",
                                           r"\btakes me back\b", r"\bchildhood\b",
@@ -206,7 +207,7 @@ REASONS = [
                                             r"\bnow that I'?m\b", r"\bdeeper meaning\b",
                                             r"\bgets better\b", r"\bdifferent meaning\b",
                                             r"\bas (?:I|you) (?:get|got) older\b",
-                                            r"\bevery (?:time|listen)\b")),
+                                            )),
     ("it got me through something", rx(r"\bgot me through\b", r"\bhelped me\b", r"\bsaved my life\b",
                                        r"\bsaved me\b", r"\bcarried me\b", r"\bcop(?:e|ed|ing)\b",
                                        r"\bpulled me (?:out|through)\b", r"\bkept me (?:going|alive|sane)\b",
@@ -277,6 +278,44 @@ POS = rx(r"\blove (?:this|it|him|her|you)\b", r"\bbest\b", r"\bmasterpiece\b", r
          r"\bgenius\b", r"\bthank\b", r"\blegend\b", r"\bgoosebumps\b", r"\bgreat\b")
 
 
+# ----------------------------------------------------------------- relevance gate
+# Comment-level search matches a PHRASE, not a topic, so a query like "this song
+# changed my life" returns that sentence wherever it appears. Hand validation of a
+# 100-row sample found k-pop discussion, a Taylor Swift community, an EDM release
+# list, r/SunoAI and two pasted blocks of AI-generated text surviving into the
+# corpus. This gate marks rows that are actually about a person's response to
+# music. YouTube rows are on-topic by construction: they are comments on the nine
+# artists' own songs.
+
+NINE = rx(r"\bcudi\b", r"\bmescudi\b", r"\bruss\b", r"\bkendrick\b", r"\bk\.?dot\b",
+          r"\beminem\b", r"\bmarshall\b", r"\bslim shady\b", r"\blil wayne\b",
+          r"\bweezy\b", r"\bj\.? ?cole\b", r"\bmac miller\b", r"\bstromae\b",
+          r"\bnf\b")
+MUSIC_WORD = rx(r"\bsong\b", r"\bsongs\b", r"\blyric", r"\bmusic\b", r"\balbum\b",
+                r"\btrack\b", r"\bverse\b", r"\bchorus\b", r"\brapper\b",
+                r"\bartist\b", r"\blisten")
+PERSONAL = rx(r"\bi\b", r"\bme\b", r"\bmy\b", r"\bmyself\b", r"\bwe\b", r"\bour\b",
+              r"\byou\b", r"\byour\b")
+AI_TEXT = rx(r"\bas an ai\b", r"\bI don'?t feel comfortable\b", r"\bI apologize, but\b",
+             r"\blanguage model\b", r"\bI can'?t help with that\b",
+             r"\[LOW TRANSMITTER HUM", r"\bClaude has issues\b", r"\bprompt\b.{0,20}\bsuno\b")
+
+
+def on_topic(text, platform, community):
+    """1 = usable for counting. Validation showed the loose version let a Lana Del
+    Rey ratings table, a Wonder Woman comics analysis and psilocybin dosing advice
+    through, because any comment in a music community contains a music word and a
+    pronoun. Only YouTube is on-topic by construction: those rows are comments on
+    the nine artists' own songs. Everything else must name one of the nine."""
+    if AI_TEXT.search(text):
+        return 0
+    if platform == "YouTube":
+        return 1
+    if NINE.search(text) or NINE.search(community or ""):
+        return 1
+    return 0
+
+
 def first(text, table, default="unclassified"):
     for label, pat in table:
         if pat.search(text):
@@ -288,10 +327,10 @@ def all_of(text, table):
     return [label for label, pat in table if pat.search(text)]
 
 
-def classify(text):
+def classify(text, platform="", community=""):
     t = text or ""
     ct = content_type(t)
-    out = {"content_type": ct}
+    out = {"content_type": ct, "on_topic": on_topic(t, platform, community)}
     if ct == "substantive":
         out["emotional_theme"] = first(t, THEMES)
         out["reason_for_resonance"] = first(t, REASONS)
@@ -313,9 +352,14 @@ def classify(text):
 
 
 def main():
-    rows = list(csv.DictReader(SRC.open(encoding="utf-8", newline="")))
+    # Always classify from the unredacted working copy. Classifying the
+    # published file would mean classifying our own redaction markers, which
+    # silently reclassified 1,130 withheld rows as substantive.
+    source = WORKING if WORKING.exists() else SRC
+    rows = [r for r in csv.DictReader(source.open(encoding="utf-8", newline=""))
+            if None not in r.values()]
     for r in rows:
-        r.update(classify(r["comment_text"]))
+        r.update(classify(r["comment_text"], r["platform"], r["artist"]))
 
     if "--sample" in sys.argv:
         n = int(sys.argv[sys.argv.index("--sample") + 1])
@@ -336,7 +380,7 @@ def main():
                 "text withheld, classification retained]")
     n_withheld = 0
     for r in rows:
-        if r["content_type"] == "quotation" and not r["comment_text"].startswith("["):
+        if r["content_type"] == "quotation" and not r["comment_text"].startswith(WITHHELD_MARK):
             r["comment_text_chars"] = str(len(r["comment_text"]))
             r["comment_text"] = WITHHELD
             n_withheld += 1
@@ -361,7 +405,12 @@ def main():
         w.writeheader()
         w.writerows(rows)
 
-    sub = [r for r in rows if r["content_type"] == "substantive"]
+    # Every percentage in this summary is computed on YouTube only. Measured theme
+    # precision is about 72% there and about 53% across all platforms, and the
+    # difference is corpus relevance, not the rules. Reddit is kept in the dataset
+    # for long-form qualitative reading but excluded from counting.
+    sub = [r for r in rows if r["content_type"] == "substantive"
+           and r["on_topic"] == 1 and r["platform"] == "YouTube"]
     N, S = len(rows), len(sub)
 
     def p_all(n):
@@ -382,7 +431,12 @@ def main():
                      "characteristics are computed on substantive rows only; the "
                      "denominator is stated on every block."),
         "n_comments": N,
-        "n_substantive": S,
+        "n_substantive_youtube_DENOMINATOR": S,
+        "_denominator_note": ("All theme, reason, characteristic and flag "
+                              "percentages use YouTube substantive on-topic rows "
+                              "only (n=%d). Measured theme precision there is about "
+                              "72%%; across all platforms it is about 53%%." % S),
+        "n_off_topic_excluded": sum(1 for r in rows if r["on_topic"] == 0),
         "collected": sorted({r["collection_date"] for r in rows}),
         "by_platform": dict(Counter(r["platform"] for r in rows)),
         "n_sources": len({r["source_url"] for r in rows if r["source_url"]}),
@@ -410,7 +464,7 @@ def main():
     by_plat = {}
     for p in sorted({r["platform"] for r in rows}):
         pr = [r for r in rows if r["platform"] == p]
-        ps = [r for r in pr if r["content_type"] == "substantive"]
+        ps = [r for r in pr if r["content_type"] == "substantive" and r["on_topic"] == 1]
         by_plat[p] = {
             "n": len(pr), "n_substantive": len(ps),
             "pct_substantive": round(100.0 * len(ps) / len(pr), 1),
@@ -427,7 +481,7 @@ def main():
     by_art = {}
     for a in sorted({r["artist"] for r in rows if r["platform"] == "YouTube"}):
         ar = [r for r in rows if r["platform"] == "YouTube" and r["artist"] == a]
-        asub = [r for r in ar if r["content_type"] == "substantive"]
+        asub = [r for r in ar if r["content_type"] == "substantive" and r["on_topic"] == 1]
         by_art[a] = {
             "n": len(ar), "n_substantive": len(asub),
             "pct_substantive": round(100.0 * len(asub) / len(ar), 1),
@@ -445,7 +499,7 @@ def main():
 
     SUMMARY.write_text(json.dumps(summary, indent=2))
     print(json.dumps({k: summary[k] for k in
-                      ("n_comments", "n_substantive", "by_platform",
+                      ("n_comments", "n_substantive_youtube_DENOMINATOR", "n_off_topic_excluded", "by_platform",
                        "content_type_pct_of_all", "flags_pct_of_substantive")}, indent=2))
 
 

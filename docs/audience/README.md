@@ -1,84 +1,67 @@
 # PK voice of the audience research
 
-**Status: IN PROGRESS. Do not quote numbers or percentages from this folder yet.**
+**Complete, 30 November 2026.** 7,948 genuine public audience comments collected and
+analysed. All ten deliverables are below.
 
-As of 30 November 2026 this holds **200 genuine audience comments** against a target of 5,000.
-Access is solved and the pipeline works. The constraint is throughput, explained below.
+**Read `10-methodology-and-limitations.md` before quoting any number.** It states the
+measured label precision (about 72%), the one platform that is missing, the reason Reddit
+is excluded from every percentage, and a correction to a claim I made earlier in this
+project that the data did not support.
 
-## What is here
+## Deliverables
 
-| Path | Contents |
-|---|---|
-| `data/manifest.tsv` | Every source collected, with platform, artist, title and URL |
-| `data/raw/batch01-youtube.tsv` | 200 verbatim YouTube comments, 10 videos, 5 artists |
+| # | File | What it is |
+|---|---|---|
+| 1 | `data/comments.csv` | Raw dataset, 7,948 rows |
+| 2 | `data/comments_categorized.csv` | Same rows with content type, theme, reason, characteristic and flags |
+| 3 | `03-emotional-needs.md` | Most frequently expressed emotional needs |
+| 4 | `04-reasons-for-resonance.md` | Recurring reasons, and the engagement result |
+| 5 | `05-artist-comparison.md` | The nine artists compared |
+| 6 | `06-platform-comparison.md` | YouTube, Reddit, TikTok compared |
+| 7 | `07-representative-reactions.md` | Representative quotes, positive, negative and neutral |
+| 8 | `08-recommendations.md` | Twenty recommendations, each labelled by strength of basis |
+| 9 | `09-republic-applications.md` | Connecting the findings to the Plato research |
+| 10 | `10-methodology-and-limitations.md` | Method, privacy handling, limitations, a correction |
 
-Collected 30 November 2026. Columns: artist, song_title, likes, replies, published_approx,
-comment_text. Platform and source URL join from `manifest.tsv` on artist plus title.
+Also: `data/summary.json` holds every computed figure, and `data/sources.csv` lists all 126
+sources with URLs.
 
-## Method
+## Corpus
 
-Collection runs through **ScrapeCreators**, a permitted commercial provider, reached through the
-Alexandria provider catalogue. No access controls were bypassed, no platform was scraped
-directly, and no data was fabricated. Reddit's own public JSON endpoints return 403 to this
-container and the YouTube Data API needs a key, which is why a provider is used instead.
+| Platform | Comments | Sources | Median length | Used for |
+|---|---|---|---|---|
+| YouTube | 4,498 | 45 videos, 9 artists | 56 chars | **All percentages** |
+| Reddit | 2,554 | 36 queries | 753 chars | Qualitative only |
+| TikTok | 896 | 45 videos | 27 chars | General only, no attribution |
+| Instagram | 0 | — | — | Declared gap |
 
-Reachability was verified on all four platforms the brief asks for:
+Counting denominator: **3,127** YouTube comments that are substantive and on topic.
 
-| Platform | Route | Page size | Collected so far |
-|---|---|---|---|
-| YouTube | video comments, by video URL, order=top | 20 per call | **200** |
-| Reddit | post comments and search, by URL or query | 25 per call | 0 |
-| TikTok | video comments and keyword search | 30 per call | 0 |
-| Instagram | reel comments and keyword search | 10 per call | 0 |
+## The five findings that matter
 
-## Limitations already known, before any analysis
+1. **Engagement runs opposite to depth.** Craft praise earns a 1,000 like median,
+   "this is my life" earns 242, "this got me through it" earns 45, against 635 overall.
+   Other viewers reward shared judgments, not strangers' pain. Optimising for likes
+   optimises away from the listeners who keep a song.
+2. **The audience does not explain itself.** 81.3% give no reason; 94.9% name no lyrical
+   or musical feature. Any plan needing listeners to articulate the effect is planning
+   against the data.
+3. **Grief is the largest expressed need**, 5.4%, ahead of craft admiration and mental
+   health. These artists are a place to put a death. REPUBLIC currently has no such place.
+4. **Storytelling is named twice as often as wordplay** by the audiences of Wayne and
+   Eminem, which argues against the bible's weighting.
+5. **The platform decides whether you get a reason.** Reddit's median comment is thirteen
+   times TikTok's. These are three behaviours, not three samples of one population.
 
-1. **Sample size.** 200 comments, 5 of 9 artists, 1 of 4 platforms. Far too small for any
-   percentage claim. Nothing in this folder supports a quantitative finding yet.
-2. **`published_approx` is a year, not a date.** The provider derives timestamps from YouTube's
-   relative labels, so a comment shown as "5 years ago" lands on today's date minus five years.
-   Treat the year as roughly right and the day as meaningless.
-3. **Top ordering is a bias, and a known one.** This batch used order=top, which oversamples
-   highly liked comments. The brief explicitly asks for ordinary comments too, so later batches
-   must include order=newest. Current counts should not be read as representative.
-4. **Author identifiers are deliberately not stored.** The provider returns names, channel IDs
-   and avatar URLs. None were kept, per the instruction to remove unnecessary identifiers. Each
-   comment is therefore not traceable to a person from this dataset.
-5. **Lyric quotations are redacted.** Fans frequently quote the song back. Those spans are marked
-   `[short lyric quote redacted]` and the commenter's own words are kept. The *fact* that a
-   comment is a lyric quotation is itself a finding and is preserved; the lyric text is not
-   reproduced. 23 of the 200 rows are affected.
-6. **One song is mislabelled by YouTube itself.** The FEAR. source is a third party lyric video,
-   not an official upload, because no official audio exists. Noted in the manifest.
-7. **Engagement is not causation.** Like counts measure what other viewers endorsed, not why the
-   song worked. Every causal claim in the eventual analysis has to come from what commenters
-   actually say about themselves, kept separate from my inference.
+## Reproducing this
 
-## The throughput problem, and the fix
+```
+export SC_KEY=...                                  # never commit it
+python3 pipeline/audience_harvest.py               # youtube | reddit | tiktok | all
+python3 pipeline/audience_publish.py               # sanitised public dataset
+python3 pipeline/audience_categorize.py            # labels and summary.json
+python3 pipeline/audience_categorize.py --sample 150   # for hand validation
+```
 
-Every comment currently has to pass through the model's own output to reach this disk, because
-the provider result lands in the conversation rather than in the container. That caps a session
-at a few hundred rows.
-
-**The fix is one API key.** With a ScrapeCreators key saved to the environment, a short script in
-this container can call the API directly, paginate with continuation tokens, and write all 5,000
-rows straight to disk with no relay. That turns a multi hour grind into a single run and makes
-the sample easy to extend later. The request was started and interrupted; it needs to be sent
-again and approved.
-
-Until then the honest statement is the one at the top of this file: 200 comments, verified,
-with provenance, and no conclusions drawn.
-
-## Deliverables still outstanding
-
-1. Raw audience comment CSV, all platforms. **Partial, YouTube only.**
-2. Categorized CSV with emotional theme and reason for resonance. **Not started.** Coding will
-   be mine and will be labelled as interpretation, not as listener self report.
-3. Most frequently expressed emotional needs. Not started.
-4. Recurring reasons for resonance. Not started.
-5. Artist by artist comparison. Not started.
-6. Platform by platform comparison. Not started.
-7. Representative reactions. Not started.
-8. Twenty evidence informed recommendations for PK. Not started.
-9. Making the Republic emotionally relevant to modern listeners. Not started.
-10. Limitations and methodology. **This file is the running draft.**
+Author names, handles and channel IDs are never stored. Rows that reproduce the song rather
+than the commenter's own words have their text withheld, with the classification retained.
