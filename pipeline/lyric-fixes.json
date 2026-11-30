@@ -537,5 +537,19 @@
    "now": "Virtue grows",
    "why": "the line is about virtue, not virtual"
   }
+ ],
+ "the-way-of-the-sword": [
+  {
+   "i": 5,
+   "was": "Like a arrow,",
+   "now": "Like an arrow,",
+   "why": "plain grammar slip in the transcript"
+  },
+  {
+   "i": 7,
+   "was": "Shopping",
+   "now": "Sharpening",
+   "why": "'Shopping your mind like a blade' is a mishearing; the track's own argument four lines later is 'a blade left dull is a wasted tool'"
+  }
  ]
 }

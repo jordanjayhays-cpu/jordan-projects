@@ -712,5 +712,19 @@
   "hook15": "己所不欲，勿施于人",
   "note": "仁是孔子思想的核心，副歌直接用《论语》原文：己所不欲，勿施于人。这首歌想说的是，仁不是软弱，也不是客套，而是一种力量的用法：真正厉害的人靠的不是命令，是让人愿意跟着走。在到处都在讲内卷和职场 PUA 的今天，它提醒的是最老的那一句，先把人当人。",
   "tag": "#论语"
+ },
+ "the-way-of-the-sword": {
+  "title": "剑之道",
+  "hook": "剑不磨，就是废铁",
+  "hook15": "剑不磨，就是废铁",
+  "note": "武士道不是教人打仗，而是一套关于「怎么活」的规矩：真诚、克己、把该做的事做到底。这首歌把它压成一个画面：剑放着不磨就是废铁，想法不去做就等于没想过。在「躺平」被反复讨论的今天，这首歌站在另一边，它不是叫你卷，而是说天赋不用就是浪费。",
+  "tag": "#武士道",
+  "note_for_friend": "歌名发行时就带日文 剣の道，中文用 剑之道，不用 剑道（在中文里主要指那项运动）。可以从「躺平 vs 磨剑」这个角度切入，这是现成的讨论。",
+  "needs_jordans_ear": [
+   "seg 1-2 'The world and the kou-dou' 没听清，中文按歌名用了 剑之道",
+   "seg 3 'Shoot and action' 可能是 'Truth in action'（接第一句 the samurai is true）",
+   "seg 21 'Like thoughts enacted' 可能是 'Like thought unacted'（对应上一句 a blade left dull）",
+   "seg 9-14 'The light of your life is the light of your life' 像是 Whisper 重复，也可能本来就是这样"
+  ]
  }
 }
