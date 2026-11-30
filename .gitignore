@@ -9,3 +9,8 @@ docs/pk-catalogue-deck.html
 # Catalogue dataset + browser: internal analysis, private artifacts
 docs/pk-catalogue-table.html
 docs/pk-catalogue.csv
+
+# Audience harvest working copy: unredacted comment text, stays local.
+# The published, sanitised dataset is docs/audience/data/comments.csv
+docs/audience/data/raw/comments.csv
+docs/audience/data/raw/_state.json
