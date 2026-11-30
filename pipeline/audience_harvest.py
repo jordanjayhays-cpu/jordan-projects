@@ -270,28 +270,59 @@ def reddit_posts():
                 seen.add(u)
                 out.append((p.get("subreddit") or "", clean(p.get("title")), u))
         time.sleep(0.3)
+    # Artist communities are on-topic by definition. The general and philosophy
+    # communities are not, so they get a keyword gate. NOTE: a subreddit post's
+    # `url` field is the LINK TARGET (an image, an article), not the thread. The
+    # thread permalink has to be built from the post id, or comment fetches return
+    # nothing. That bug cost the first run every brief-named community.
+    TOPICAL = ("lyric", "song", "music", "album", "listen", "artist", "rap",
+               "hip hop", "hip-hop", "verse", "chorus", "track", "melody")
     for sub in SUBREDDITS:
-        d = get("v1/reddit/subreddit", {"subreddit": sub, "sort": "top",
-                                        "timeframe": "year", "trim": "true"})
-        for p in (d or {}).get("posts") or []:
-            u = p.get("url") or ""
-            t = clean(p.get("title"))
-            if not u or u in seen or (p.get("num_comments") or 0) < 15:
-                continue
-            if sub in ("Music", "philosophy", "Stoicism", "hiphopheads"):
-                kw = ("lyric", "song", "music", "album", "listen", "meaning",
-                      "life", "cry", "deep", "relate")
-                if not any(k in t.lower() for k in kw):
+        for tf in ("year", "all"):
+            d = get("v1/reddit/subreddit", {"subreddit": sub, "sort": "top",
+                                            "timeframe": tf, "trim": "true"})
+            for p in (d or {}).get("posts") or []:
+                pid = p.get("id") or ""
+                t = clean(p.get("title"))
+                if not pid or (p.get("num_comments") or 0) < 15:
                     continue
-            seen.add(u)
-            out.append((sub, t, u))
-        time.sleep(0.3)
+                link = f"https://www.reddit.com/r/{sub}/comments/{pid}/"
+                if link in seen:
+                    continue
+                if sub in ("Music", "philosophy", "Stoicism", "hiphopheads",
+                           "AskReddit", "LetsTalkMusic"):
+                    if not any(k in t.lower() for k in TOPICAL):
+                        continue
+                seen.add(link)
+                out.append((sub, t, link))
+            time.sleep(0.3)
     return out
 
 
-def harvest_reddit(limit_posts=70):
+PRIORITY_SUBS = {s.lower() for s in SUBREDDITS}
+
+
+def harvest_reddit(limit_posts=150):
     posts = reddit_posts()
-    print(f"  reddit: {len(posts)} candidate threads", flush=True)
+    # The communities the brief named explicitly go first. Without this the
+    # search-derived general music subs consume the whole budget.
+    # Round-robin one thread per community at a time. Sorting by "is it a named
+    # community" is not enough: r/Music alone has enough threads to consume the
+    # whole budget and starve every other community the brief asked for.
+    from collections import defaultdict, deque
+    buckets = defaultdict(deque)
+    for t in posts:
+        buckets[t[0]].append(t)
+    named = [s for s in SUBREDDITS if s in buckets]
+    rest = [s for s in buckets if s not in set(SUBREDDITS)]
+    order, interleaved = named + rest, []
+    while any(buckets[s] for s in order):
+        for s in order:
+            if buckets[s]:
+                interleaved.append(buckets[s].popleft())
+    posts = interleaved
+    print(f"  reddit: {len(posts)} threads across {len(buckets)} communities; "
+          f"{len(named)} of them named in the brief", flush=True)
     for sub, title, url in posts[:limit_posts]:
         tag = f"rd|{url}"
         if tag in done:
