@@ -1,0 +1,154 @@
+{
+  "n_comments": 6562,
+  "collected": [
+    "2026-11-30"
+  ],
+  "by_platform": {
+    "YouTube": 4498,
+    "TikTok": 896,
+    "Reddit": 1168
+  },
+  "n_sources": 109,
+  "sample_order": {
+    "top": 2700,
+    "newest": 1798,
+    "search": 896,
+    "thread": 1168
+  },
+  "lyric_quote_withheld": 392,
+  "emotional_theme": {
+    "unclassified": 4676,
+    "lyric quotation": 392,
+    "admiration of craft": 270,
+    "grief or loss": 216,
+    "community and time-stamping": 173,
+    "nostalgia and the passage of time": 150,
+    "struggle and perseverance": 119,
+    "mental health": 118,
+    "family or parenthood": 100,
+    "loneliness or feeling unseen": 89,
+    "gratitude": 71,
+    "love or heartbreak": 61,
+    "humour or meme": 36,
+    "addiction or recovery": 35,
+    "money, work or status": 33,
+    "criticism or dislike": 17,
+    "identity and self worth": 6
+  },
+  "reason_for_resonance": {
+    "unclassified": 5130,
+    "lyric quotation": 392,
+    "community and time-stamping": 314,
+    "describes my own situation": 212,
+    "emotional release": 132,
+    "admiration of craft": 118,
+    "got me through something": 72,
+    "practical use or advice": 65,
+    "marks a life event": 39,
+    "feels like being understood": 33,
+    "respect for vulnerability": 31,
+    "meaning changed on re-listen": 21,
+    "recommending to others": 3
+  },
+  "characteristic_named": {
+    "not stated": 6217,
+    "honesty and vulnerability": 140,
+    "production and sound": 60,
+    "storytelling": 58,
+    "delivery and voice": 33,
+    "wordplay and rhyme": 28,
+    "simplicity": 17,
+    "layers found on re-listen": 9
+  },
+  "sentiment": {
+    "neutral": 5852,
+    "positive": 663,
+    "negative": 35,
+    "mixed": 12
+  },
+  "flags_pct": {
+    "awareness_evidence": 1.2,
+    "repeat_listen": 2.3,
+    "sharing_evidence": 0.3,
+    "timestamp_only": 2.6
+  },
+  "unclassified_pct": {
+    "emotional_theme": 71.3,
+    "reason_for_resonance": 78.2,
+    "characteristic_named": 94.7
+  },
+  "youtube_by_artist": {
+    "Eminem": {
+      "n": 499,
+      "awareness_evidence": 5,
+      "repeat_listen": 19,
+      "sharing_evidence": 1,
+      "timestamp_only": 20,
+      "median_len": 53
+    },
+    "J. Cole": {
+      "n": 500,
+      "awareness_evidence": 6,
+      "repeat_listen": 20,
+      "sharing_evidence": 2,
+      "timestamp_only": 25,
+      "median_len": 55
+    },
+    "Kendrick Lamar": {
+      "n": 500,
+      "awareness_evidence": 7,
+      "repeat_listen": 10,
+      "sharing_evidence": 0,
+      "timestamp_only": 3,
+      "median_len": 64
+    },
+    "Kid Cudi": {
+      "n": 500,
+      "awareness_evidence": 3,
+      "repeat_listen": 12,
+      "sharing_evidence": 0,
+      "timestamp_only": 11,
+      "median_len": 58
+    },
+    "Lil Wayne": {
+      "n": 500,
+      "awareness_evidence": 2,
+      "repeat_listen": 20,
+      "sharing_evidence": 2,
+      "timestamp_only": 20,
+      "median_len": 51
+    },
+    "Mac Miller": {
+      "n": 500,
+      "awareness_evidence": 2,
+      "repeat_listen": 11,
+      "sharing_evidence": 3,
+      "timestamp_only": 22,
+      "median_len": 65
+    },
+    "NF": {
+      "n": 499,
+      "awareness_evidence": 4,
+      "repeat_listen": 16,
+      "sharing_evidence": 2,
+      "timestamp_only": 14,
+      "median_len": 71
+    },
+    "Russ": {
+      "n": 500,
+      "awareness_evidence": 8,
+      "repeat_listen": 13,
+      "sharing_evidence": 2,
+      "timestamp_only": 44,
+      "median_len": 49
+    },
+    "Stromae": {
+      "n": 500,
+      "awareness_evidence": 3,
+      "repeat_listen": 6,
+      "sharing_evidence": 1,
+      "timestamp_only": 13,
+      "median_len": 60
+    }
+  }
+}

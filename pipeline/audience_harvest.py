@@ -258,105 +258,85 @@ def harvest_youtube(pages_top=3, pages_new=2):
 
 # ------------------------------------------------------------------------------ reddit
 
-def reddit_posts():
-    seen, out = set(), []
-    for q in REDDIT_QUERIES:
-        d = get("v1/reddit/search", {"query": q, "sort": "relevance",
-                                     "filter": "posts", "timeframe": "all",
-                                     "trim": "true"})
-        for p in (d or {}).get("posts") or []:
-            u = p.get("url") or ""
-            if u and u not in seen and (p.get("num_comments") or 0) >= 15:
-                seen.add(u)
-                out.append((p.get("subreddit") or "", clean(p.get("title")), u))
-        time.sleep(0.3)
-    # Artist communities are on-topic by definition. The general and philosophy
-    # communities are not, so they get a keyword gate. NOTE: a subreddit post's
-    # `url` field is the LINK TARGET (an image, an article), not the thread. The
-    # thread permalink has to be built from the post id, or comment fetches return
-    # nothing. That bug cost the first run every brief-named community.
-    TOPICAL = ("lyric", "song", "music", "album", "listen", "artist", "rap",
-               "hip hop", "hip-hop", "verse", "chorus", "track", "melody")
-    for sub in SUBREDDITS:
-        for tf in ("year", "all"):
-            d = get("v1/reddit/subreddit", {"subreddit": sub, "sort": "top",
-                                            "timeframe": tf, "trim": "true"})
-            for p in (d or {}).get("posts") or []:
-                pid = p.get("id") or ""
-                t = clean(p.get("title"))
-                if not pid or (p.get("num_comments") or 0) < 15:
-                    continue
-                link = f"https://www.reddit.com/r/{sub}/comments/{pid}/"
-                if link in seen:
-                    continue
-                if sub in ("Music", "philosophy", "Stoicism", "hiphopheads",
-                           "AskReddit", "LetsTalkMusic"):
-                    if not any(k in t.lower() for k in TOPICAL):
-                        continue
-                seen.add(link)
-                out.append((sub, t, link))
-            time.sleep(0.3)
-    return out
+# Reddit is collected by COMMENT-LEVEL search, not by scraping threads.
+# Why: thread scraping from artist communities returns their top posts of the
+# year, which are memes, news and setlists. An audit of the first attempt found
+# only 16% of rows mentioned any of the nine artists and 40% of long comments
+# had no first-person self-reference at all. Comment search returns material
+# that is already about resonance, which is what the brief actually asks for.
+
+RESONANCE_QUERIES = [
+    "this song changed my life", "lyrics that changed my life",
+    "song got me through the hardest time", "these lyrics made me cry",
+    "song that describes my life", "music helped my depression",
+    "a song that made me feel understood", "lyrics that hit me hard",
+    "song changed my perspective on life", "lyrics I did not understand until",
+    "the song that saved my life", "lyrics that helped me through",
+    "I relate to these lyrics so much", "song that makes me cry every time",
+    "lyrics that taught me something", "song I listen to on repeat when sad",
+    "deepest lyrics I have ever heard", "lyrics about life and death",
+    "most meaningful song to me", "song that helped me grieve",
+]
+ARTIST_QUERIES = [
+    "Kid Cudi lyrics helped me", "Russ lyrics relate",
+    "Kendrick Lamar lyrics meaning deep", "Eminem lyrics my life",
+    "Lil Wayne wordplay genius", "J Cole Love Yourz lyrics",
+    "Mac Miller lyrics depression", "Stromae lyrics meaning",
+    "NF lyrics relate anxiety", "Kendrick Lamar u song self hatred",
+]
+PHIL_QUERIES = [
+    "song with philosophical lyrics", "music that made me think about life",
+    "rap lyrics philosophy", "stoicism song lyrics",
+    "lyrics about justice and power", "song about free will",
+]
 
 
-PRIORITY_SUBS = {s.lower() for s in SUBREDDITS}
-
-
-def harvest_reddit(limit_posts=150):
-    posts = reddit_posts()
-    # The communities the brief named explicitly go first. Without this the
-    # search-derived general music subs consume the whole budget.
-    # Round-robin one thread per community at a time. Sorting by "is it a named
-    # community" is not enough: r/Music alone has enough threads to consume the
-    # whole budget and starve every other community the brief asked for.
-    from collections import defaultdict, deque
-    buckets = defaultdict(deque)
-    for t in posts:
-        buckets[t[0]].append(t)
-    named = [s for s in SUBREDDITS if s in buckets]
-    rest = [s for s in buckets if s not in set(SUBREDDITS)]
-    order, interleaved = named + rest, []
-    while any(buckets[s] for s in order):
-        for s in order:
-            if buckets[s]:
-                interleaved.append(buckets[s].popleft())
-    posts = interleaved
-    print(f"  reddit: {len(posts)} threads across {len(buckets)} communities; "
-          f"{len(named)} of them named in the brief", flush=True)
-    for sub, title, url in posts[:limit_posts]:
-        tag = f"rd|{url}"
+def harvest_reddit(pages=4):
+    queries = [("resonance", q) for q in RESONANCE_QUERIES] + \
+              [("artist", q) for q in ARTIST_QUERIES] + \
+              [("philosophy", q) for q in PHIL_QUERIES]
+    seen = set()
+    for kind, q in queries:
+        tag = f"rdc|{q}"
         if tag in done:
             continue
-        sw.writerow({"platform": "Reddit", "artist": f"r/{sub}",
-                     "content_title": title, "source_url": url,
-                     "collection_date": TODAY, "note": "thread"})
-        got, cursor = 0, None
-        for _ in range(3):
-            p = {"url": url, "trim": "true"}
-            if cursor:
-                p["cursor"] = cursor
-            r = get("v1/reddit/post/comments", p)
+        after, got = None, 0
+        for _ in range(pages):
+            p = {"query": q, "filter": "comments", "sort": "relevance", "trim": "true"}
+            if after:
+                p["after"] = after
+            r = get("v1/reddit/search", p)
             if not r:
                 break
             for c in r.get("comments") or []:
                 txt = clean(c.get("body"))
-                if txt in ("[deleted]", "[removed]", ""):
+                if not txt or txt in ("[deleted]", "[removed]"):
                     continue
+                cid = c.get("id")
+                if cid in seen:
+                    continue
+                seen.add(cid)
+                sub = c.get("subreddit")
+                sub = (sub.get("name") if isinstance(sub, dict) else sub) or "unknown"
+                post = c.get("post") or {}
+                title = clean(post.get("title") if isinstance(post, dict) else "") or q
                 emit({"platform": "Reddit", "artist": f"r/{sub}",
-                      "content_title": title, "comment_text": txt,
-                      "engagement_count": c.get("score") or 0, "reply_count": 0,
-                      "is_reply": 1 if (c.get("parent_id") or "").startswith("t1_") else 0,
+                      "content_title": title[:160], "comment_text": txt,
+                      "engagement_count": c.get("votes") or 0, "reply_count": 0,
+                      "is_reply": 1 if c.get("is_reply_to_comment") else 0,
                       "published_approx": (c.get("created_at_iso") or "")[:4],
-                      "source_url": url, "collection_date": TODAY,
-                      "sample_order": "thread",
+                      "source_url": c.get("url") or "",
+                      "collection_date": TODAY, "sample_order": f"csearch:{kind}",
                       "likely_lyric_quote": likely_lyric_quote(txt)})
                 got += 1
-            cursor = (r.get("more") or {}).get("cursor") if isinstance(r.get("more"), dict) \
-                else r.get("cursor")
-            if not cursor:
+            after = r.get("after")
+            if not after:
                 break
             time.sleep(0.3)
-        print(f"  RD r/{sub:18s} +{got} (total {TOTAL})", flush=True)
+        sw.writerow({"platform": "Reddit", "artist": f"query:{kind}",
+                     "content_title": q, "source_url": "", "collection_date": TODAY,
+                     "note": f"comment search, {got} comments"})
+        print(f"  RD {kind:10s} {q[:40]:40s} +{got} (total {TOTAL})", flush=True)
         save(tag)
 
 
