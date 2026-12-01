@@ -551,5 +551,30 @@
    "now": "Sharpening",
    "why": "'Shopping your mind like a blade' is a mishearing; the track's own argument four lines later is 'a blade left dull is a wasted tool'"
   }
+ ],
+ "dokkodo": [
+  {
+   "i": 0,
+   "was": "bubun的kina",
+   "now": "部分的な",
+   "why": "the chorus is Japanese, not English. Whisper rendered it phonetically. 部分的な感情に頼るな is Dokkodo precept 3, 'do not depend on partial feelings'. Read from the audio plus Musashi's text, NOT from a Suno sheet, so worth Jordan confirming"
+  },
+  {
+   "i": 1,
+   "was": "kanjo ni tayo 'r na",
+   "now": "感情に頼るな"
+  },
+  {
+   "i": 2,
+   "was": "michiyo hazurel na",
+   "now": "道を外れるな",
+   "why": "michi wo hazureru na, 'do not stray from the Way', Dokkodo precept 1"
+  },
+  {
+   "i": 7,
+   "was": "Preference is crumble, illusions fade",
+   "now": "Preferences crumble, illusions fade",
+   "why": "'preference is crumble' is not grammatical; the parallel with 'illusions fade' makes the plural plain"
+  }
  ]
 }

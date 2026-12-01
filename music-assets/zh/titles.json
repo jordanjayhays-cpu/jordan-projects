@@ -726,5 +726,17 @@
    "seg 21 'Like thoughts enacted' 可能是 'Like thought unacted'（对应上一句 a blade left dull）",
    "seg 9-14 'The light of your life is the light of your life' 像是 Whisper 重复，也可能本来就是这样"
   ]
+ },
+ "dokkodo": {
+  "title": "独行道",
+  "hook": "只有真实，留在刀锋上",
+  "hook15": "只有真实，留在刀锋上",
+  "note": "《独行道》是宫本武藏临终前几天写下的二十一条自律，讲一个人怎么独自走完自己的路：不求享乐、不靠偏见、不依赖任何人。这首歌挑出其中几条唱成副歌，日语原句是「部分的な感情に頼るな」和「道を外れるな」。在「断舍离」和「课题分离」被反复讨论的今天，武藏的版本更硬：不是先学会放下，而是先学会一个人也能走完。",
+  "tag": "#宫本武藏",
+  "note_for_friend": "歌名发行时就是 Dokkōdō 独行道，中文直接用《独行道》，这是通行译名，搜得到。角度建议：从「课题分离 / 一个人也能走」切入。",
+  "needs_jordans_ear": [
+   "seg 0-2 是日语，Whisper 按音写成了乱码。已按武藏原文改成 部分的な / 感情に頼るな / 道を外れるな，这是按发音加《独行道》原文推的，不是从 Suno 歌词表来的，请确认",
+   "seg 4 'a flea in flame' 可能是 'a moth to the flame'，中文用了「飞蛾扑火」"
+  ]
  }
 }
