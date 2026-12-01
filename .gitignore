@@ -1,0 +1,16 @@
+__pycache__/
+
+# Album sequence page: quotes unreleased lyrics, lives as a private artifact only
+docs/different-altar-sequence.html
+
+# Catalogue deck: strategy/distribution analysis, lives as a private artifact
+docs/pk-catalogue-deck.html
+
+# Catalogue dataset + browser: internal analysis, private artifacts
+docs/pk-catalogue-table.html
+docs/pk-catalogue.csv
+
+# Audience harvest working copy: unredacted comment text, stays local.
+# The published, sanitised dataset is docs/audience/data/comments.csv
+docs/audience/data/raw/comments.csv
+docs/audience/data/raw/_state.json
