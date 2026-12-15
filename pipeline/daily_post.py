@@ -38,11 +38,31 @@ def ensure_deps():
     except ImportError:
         subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "faster-whisper"])
     try:
-        import PIL  # noqa
-    except ImportError:
-        subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "pillow"])
+        # A broken system Pillow imports fine and only fails later, inside the C
+        # extension, so exercise the imaging core rather than trusting the import.
+        # Seen 2026-12-15 after a container rebuild: the package was present and
+        # pip listed it, but every render died on
+        #   ImportError: cannot import name '_imaging' from 'PIL'
+        from PIL import Image  # noqa
+        Image.new("RGB", (4, 4))
+    except Exception:
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "-q",
+                               "--force-reinstall", "pillow"])
+    # Track titles carry CJK, Devanagari and Arabic, and kinetic_render.py draws
+    # them from these exact files. Without them the render dies on the first
+    # non-Latin title and the feed goes dark with no error anyone sees. That is
+    # what happened from 2 to 15 December 2026: the container rebuilt, every Noto
+    # font went with it, and the next track up was "Ikigai Flow 生きがい".
+    missing_fonts = []
     if not os.path.exists("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"):
-        subprocess.call(["sudo", "apt-get", "install", "-y", "-qq", "fonts-noto-color-emoji"])
+        missing_fonts.append("fonts-noto-color-emoji")
+    if not os.path.exists("/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc"):
+        missing_fonts.append("fonts-noto-cjk")
+    if not os.path.exists("/usr/share/fonts/truetype/noto/NotoSerifDevanagari-Regular.ttf"):
+        missing_fonts.append("fonts-noto-core")  # also carries NotoNaskhArabic
+    if missing_fonts:
+        subprocess.call(["sudo", "apt-get", "update", "-qq"])
+        subprocess.call(["sudo", "apt-get", "install", "-y", "-qq", *missing_fonts])
 
 def http_json(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), context=CTX, timeout=30) as r:
