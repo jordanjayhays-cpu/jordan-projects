@@ -538,8 +538,18 @@ def main():
     # is invisible unless someone taps. Facebook and Instagram have no title
     # field either, so this is the only place the name can appear on the two
     # platforms that actually produce views.
+    # The second line used to be the same sentence on every post ever made.
+    # The track's own one-line idea goes here instead: it is the only part of
+    # the caption that says what the song is ABOUT, and 94.9% of listeners in
+    # the audience study named no feature of a song unprompted, so nobody is
+    # going to go looking for it. Falls back to the old line where no
+    # description exists yet. Written 2026-12-16; this copy previously went
+    # only to Reddit, which no longer posts.
+    descs = json.load(open(os.path.join(PIPE, "descriptions.json"))) \
+        if os.path.exists(os.path.join(PIPE, "descriptions.json")) else {}
+    blurb = descs.get(slug_) or "Turning every idea in philosophy into a song."
     content = (f"<p>{title}: {hook} 👑</p>"
-               f"<p>Turning every idea in philosophy into a song.</p>"
+               f"<p>{blurb}</p>"
                f"<p>Full track everywhere: {link}</p>"
                f"<p>#Philosophy #PhilosophicalKing</p>")
 
@@ -547,9 +557,6 @@ def main():
     up = mcp("uploadFromUrlTool",
              {"url": f"https://raw.githubusercontent.com/jordanjayhays-cpu/jordan-projects/"
                      f"claude/philosophical-king-poster-raq2ke/music-assets/{slug_}-teaser.mp4"})
-    # Reddit gets community wording: one plain sentence on what the song is, no promotion
-    desc_path = os.path.join(PIPE, "descriptions.json")
-    descs = json.load(open(desc_path)) if os.path.exists(desc_path) else {}
     social = []
     for integ in integrations:
         if integ["platform"] == "reddit":
