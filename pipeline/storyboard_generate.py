@@ -53,9 +53,13 @@ def exposure(v):
 
 
 def build_prompt(shot):
-    bits = [CHAR, STYLE, exposure(shot["light"])]
+    # Older storyboards were written for the stills renderer and carry no
+    # "light" or "camera". Default rather than crash, so a storyboard drawn up
+    # before this script existed can still be filmed. Bayanihan's 24 shots were
+    # stranded this way.
+    bits = [CHAR, STYLE, exposure(shot.get("light", 5))]
     bits.append(f"{shot['size']} SHOT. {shot['desc']}")
-    bits.append(f"Camera: {shot['camera']}.")
+    bits.append(f"Camera: {shot.get('camera', 'locked off, no movement')}.")
     bits.append("A single continuous shot, no cuts, no scene changes, no dialogue, "
                 "no speech, no on-screen text.")
     return " ".join(bits)
@@ -107,7 +111,7 @@ def main():
     if a.plan:
         print(f"{sb['track']} — {len(shots)} shots\n")
         for s in shots:
-            print(f"--- {s['n']:2}  {s['act']:16} {s['size']:6} light={s['light']:2}"
+            print(f"--- {s['n']:2}  {s['act']:16} {s['size']:6} light={s.get('light', 5):2}"
                   f"{'  [trim]' if s.get('trim') else ''}")
             print(f"    {build_prompt(s)[len(CHAR) + len(STYLE) + 2:]}\n")
         print(f"{len(shots)} clips · ~{len(shots) * 82 / 60:.0f} min generation")
