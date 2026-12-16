@@ -738,5 +738,18 @@
    "seg 0-2 是日语，Whisper 按音写成了乱码。已按武藏原文改成 部分的な / 感情に頼るな / 道を外れるな，这是按发音加《独行道》原文推的，不是从 Suno 歌词表来的，请确认",
    "seg 4 'a flea in flame' 可能是 'a moth to the flame'，中文用了「飞蛾扑火」"
   ]
+ },
+ "ikigai-flow": {
+  "title": "IKIGAI 生之意义",
+  "hook": "那就是活下去的理由",
+  "hook15": "那就是活下去的理由",
+  "note": "生きがい（ikigai）在日语里是「活下去的理由」，不是什么宏大的人生目标，而是每天早上让你愿意起床的那件小事：一份工作、一个人、一件正在做的事。这首歌把冲绳长寿研究里的几条直接唱进副歌，包括「腹八分目」，吃到八分饱就停。在「内卷」和「躺平」反复拉扯的今天，ikigai 给的是第三个答案：不用赢，也不用退出，找到那件你愿意一直做下去的事。",
+  "tag": "#ikigai",
+  "note_for_friend": "中文书名市面上通行的就是 IKIGAI（《IKIGAI：日本人高寿幸福的秘诀》），所以标题保留了拉丁字母，后面加「生之意义」做解释，搜得到。角度建议：从「内卷 vs 躺平，还有第三条路」切入，或者直接讲「腹八分目」。",
+  "needs_jordans_ear": [
+   "整首歌的日语部分 Whisper 都按音写错了。已改的四处：Ikigay→Ikigai、ginseng→jinsei（人生）、Ay ni sigoto ni→Ai ni shigoto ni、'y motomerun mo no ni→motomeru mono ni。按发音推的，不是从 Suno 歌词表来的",
+   "seg 8 'Waw' 和 seg 15 'Are' 没听清。8 可能是 wa（は），15 可能是 あれ，中文分别用了「像」和「还有」",
+   "seg 9 'simple' 可能真的是英文 simple，也可能是日语外来语 シンプル，没动它"
+  ]
  }
 }

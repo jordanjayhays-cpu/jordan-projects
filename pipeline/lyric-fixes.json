@@ -576,5 +576,31 @@
    "now": "Preferences crumble, illusions fade",
    "why": "'preference is crumble' is not grammatical; the parallel with 'illusions fade' makes the plural plain"
   }
+ ],
+ "ikigai-flow": [
+  {
+   "i": 5,
+   "was": "Ikigay",
+   "now": "Ikigai",
+   "why": "the title word, same class of error as 'fugazi' coming through as 'full gazey'"
+  },
+  {
+   "i": 7,
+   "was": "Nagakusiawase na ginseng",
+   "now": "Nagaku shiawase na jinsei",
+   "why": "jinsei is life, not ginseng. 'a long and happy life', which is the ikigai book's own subtitle. Read from audio plus the phrase, not a Suno sheet"
+  },
+  {
+   "i": 10,
+   "was": "Ay ni sigoto ni",
+   "now": "Ai ni shigoto ni",
+   "why": "ai ni shigoto ni, 'in love, in work'"
+  },
+  {
+   "i": 12,
+   "was": "'y motomerun mo no ni",
+   "now": "motomeru mono ni",
+   "why": "motomeru mono ni, 'in what you seek'"
+  }
  ]
 }
