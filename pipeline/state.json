@@ -113,9 +113,10 @@
   "Skeptic's Anthem",
   "Freedoms Blueprint",
   "Saudade Universal",
-  "The Scales of Wealth"
+  "The Scales of Wealth",
+  "Endless Riddle"
  ],
- "last_scheduled_date": "2026-12-22",
+ "last_scheduled_date": "2026-12-23",
  "reddit_posted": [
   "bayanihan",
   "memento-mori",
@@ -266,6 +267,7 @@
   "2026-12-19": "skeptics-anthem",
   "2026-12-20": "freedoms-blueprint",
   "2026-12-21": "saudade-universal",
-  "2026-12-22": "the-scales-of-wealth"
+  "2026-12-22": "the-scales-of-wealth",
+  "2026-12-23": "endless-riddle"
  }
 }
