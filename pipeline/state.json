@@ -114,9 +114,10 @@
   "Freedoms Blueprint",
   "Saudade Universal",
   "The Scales of Wealth",
-  "Endless Riddle"
+  "Endless Riddle",
+  "Positive Placebo"
  ],
- "last_scheduled_date": "2026-12-23",
+ "last_scheduled_date": "2026-12-24",
  "reddit_posted": [
   "bayanihan",
   "memento-mori",
@@ -268,6 +269,7 @@
   "2026-12-20": "freedoms-blueprint",
   "2026-12-21": "saudade-universal",
   "2026-12-22": "the-scales-of-wealth",
-  "2026-12-23": "endless-riddle"
+  "2026-12-23": "endless-riddle",
+  "2026-12-24": "positive-placebo"
  }
 }
