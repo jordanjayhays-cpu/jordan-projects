@@ -773,5 +773,16 @@
   "needs_jordans_ear": [
    "seg 11 'Signs map the brains' 应该是 'Science maps the brain's'，接后面的 default track，指默认模式网络。按发音和句意推的，请确认"
   ]
+ },
+ "skeptics-anthem": {
+  "title": "怀疑者之歌",
+  "hook": "怀疑不是软弱，它是在磨刀",
+  "hook15": "怀疑不是软弱，它是在磨刀",
+  "note": "古希腊怀疑派有个核心动作叫「悬置判断」（epoché）：证据不够的时候，先不急着站队，也不急着下结论。皮浪他们发现，人的焦虑常常不是来自不知道，而是来自硬要知道。这首歌讲的就是这个：怀疑不是摆烂，也不是抬杠，它是科学的起点，是把刀磨快的那块石头。",
+  "tag": "#信息茧房",
+  "note_for_friend": "角度建议：从「杠精 vs 真怀疑」或者「信息茧房」切入，或者直接用那句「怀疑不是软弱，它是在磨刀」。「悬置判断」是哲学界通行译名，epoché 的标准中译，不是我造的词。皮浪（Pyrrho）在国内也有中译本，搜得到。",
+  "needs_jordans_ear": [
+   "seg 6-7 'Peace is found in the grace' 可能是 'in the grey'。整首是 AABB 押韵（blade/played、creed/seed、astray/bay），只有 grace 和下一句的 way 不押；而且「灰色地带」在意思上更贴「悬置判断」。我没有改英文，也没有进 lyric-fixes.json，等你听一遍确认"
+  ]
  }
 }
