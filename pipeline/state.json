@@ -115,9 +115,10 @@
   "Saudade Universal",
   "The Scales of Wealth",
   "Endless Riddle",
-  "Positive Placebo"
+  "Positive Placebo",
+  "Advaita Vedanta"
  ],
- "last_scheduled_date": "2026-12-24",
+ "last_scheduled_date": "2026-12-25",
  "reddit_posted": [
   "bayanihan",
   "memento-mori",
@@ -270,6 +271,7 @@
   "2026-12-21": "saudade-universal",
   "2026-12-22": "the-scales-of-wealth",
   "2026-12-23": "endless-riddle",
-  "2026-12-24": "positive-placebo"
+  "2026-12-24": "positive-placebo",
+  "2026-12-25": "advaita-vedanta"
  }
 }
