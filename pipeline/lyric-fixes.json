@@ -610,5 +610,19 @@
    "now": "Science maps the brain's",
    "why": "the next two segments are 'default track' and 'always narrating, replaying', which is the default mode network. Read from the audio and the sense, not a Suno sheet"
   }
+ ],
+ "positive-placebo": [
+  {
+   "i": 9,
+   "was": "If the life",
+   "now": "If the lie",
+   "why": "The very next line is 'then I'll choose to lie until the truth can grow'. 'If the life feels better than the pain I know' does not parse; 'If the lie' is the thesis of the song."
+  },
+  {
+   "i": 18,
+   "was": "I'll still plant the roll",
+   "now": "I'll still plant the row",
+   "why": "'plant the roll' is not English. The track is seed, dirt, plant, sow throughout, and row rhymes with sow and grow exactly as roll does, so it is a phonetic slip."
+  }
  ]
 }
