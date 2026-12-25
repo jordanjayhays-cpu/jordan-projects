@@ -120,9 +120,10 @@
   "Behind the Veil",
   "Worship of Us",
   "Power vs Peace",
-  "The System Can't See Itself"
+  "The System Can't See Itself",
+  "Bridge Collapse"
  ],
- "last_scheduled_date": "2026-12-29",
+ "last_scheduled_date": "2026-12-30",
  "reddit_posted": [
   "bayanihan",
   "memento-mori",
@@ -280,6 +281,7 @@
   "2026-12-26": "behind-the-veil",
   "2026-12-27": "worship-of-us",
   "2026-12-28": "power-vs-peace",
-  "2026-12-29": "the-system-cant-see-itself"
+  "2026-12-29": "the-system-cant-see-itself",
+  "2026-12-30": "bridge-collapse"
  }
 }
