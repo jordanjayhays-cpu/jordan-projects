@@ -833,5 +833,18 @@
   "needs_jordans_ear": [
    "转录里有两处明显听错，我已经写进 lyric-fixes.json：第 10 句 If the life 应为 If the lie（下一句就是 then I will choose to lie，原文读不通），第 19 句 plant the roll 应为 plant the row（整首是种子、泥土、播种的意象，roll 不是英文说法，row 押同样的韵）。两处都是按文意和押韵推的，请确认。注意今天 08:00 UTC 发出去的英文视频用的还是错的版本，改动只对以后重新渲染生效"
   ]
+ },
+ "advaita-vedanta": {
+  "title": "不二论",
+  "hook": "所有的浪，都是同一片水",
+  "hook15": "所有的浪，都是同一片水",
+  "note": "不二论（Advaita Vedanta）是印度吠檀多哲学里最有名的一支，公元八世纪的商羯罗把它讲透了：梵（宇宙）和我（自己）不是两个东西，看着像两个，只是因为你站在浪里看浪。《奥义书》里那句「汝即彼」（tat tvam asi）说的就是这件事。商羯罗爱拿黄金打比方：戒指、王冠、链子形状不同，金子是同一块。",
+  "tag": "#不二论",
+  "note_for_friend": "角度建议：从「分别心」切入最顺，中文读者对这个词熟，而「不二」讲的正是分别心的消失；或者从冥想、正念那一挂切入，受众重合度高。不二论、吠檀多、商羯罗、《奥义书》都是通行中译名，不是我造的。要加流量标签的话 #冥想 #东方哲学 比 #不二论 大得多，可以一起挂。",
+  "needs_jordans_ear": [
+   "两处已写进 lyric-fixes.json：第 8 句 tech, farm, I see 应为 tat tvam asi（汝即彼，不二论最核心的那句奥义书大语，上一句正好是 If I am that，发音也几乎一样）；第 21 句 The chain still go 应为 The chain, still gold（这一段是商羯罗的黄金比喻，戒指、王冠、链子，still go 不是英文）。两处都很有把握，但还是请你听一遍",
+   "没改但想问：第 3 到 4 句 Know me, know my, know I 有没有可能是 No me, no my, no I。按不二论的自我探询读 Know 是通的，所以我没动",
+   "没改但想问：第 19 到 20 句 Gold shape, this ring, all crown 读着像 Gold shapes this ring, this crown。意思上更顺，但 all crown 也可能是故意的，所以我没动"
+  ]
  }
 }

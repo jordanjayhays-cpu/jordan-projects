@@ -624,5 +624,19 @@
    "now": "I'll still plant the row",
    "why": "'plant the roll' is not English. The track is seed, dirt, plant, sow throughout, and row rhymes with sow and grow exactly as roll does, so it is a phonetic slip."
   }
+ ],
+ "advaita-vedanta": [
+  {
+   "i": 7,
+   "was": "tech, farm, I see",
+   "now": "tat tvam asi",
+   "why": "The line before it is 'If I am that'. 'Tat tvam asi', thou art that, is the central mahavakya of Advaita Vedanta, and tat-tvam-asi is what 'tech farm I see' is phonetically."
+  },
+  {
+   "i": 20,
+   "was": "The chain still go,",
+   "now": "The chain, still gold,",
+   "why": "Shankara's gold and ornaments analogy runs through this stanza: ring, crown, chain, one substance. 'still go' is not English; 'still gold' completes the figure."
+  }
  ]
 }
