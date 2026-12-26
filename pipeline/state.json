@@ -121,9 +121,10 @@
   "Worship of Us",
   "Power vs Peace",
   "The System Can't See Itself",
-  "Bridge Collapse"
+  "Bridge Collapse",
+  "Brave New World"
  ],
- "last_scheduled_date": "2026-12-30",
+ "last_scheduled_date": "2026-12-31",
  "reddit_posted": [
   "bayanihan",
   "memento-mori",
@@ -282,6 +283,7 @@
   "2026-12-27": "worship-of-us",
   "2026-12-28": "power-vs-peace",
   "2026-12-29": "the-system-cant-see-itself",
-  "2026-12-30": "bridge-collapse"
+  "2026-12-30": "bridge-collapse",
+  "2026-12-31": "brave-new-world"
  }
 }
