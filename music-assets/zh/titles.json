@@ -846,5 +846,16 @@
    "没改但想问：第 3 到 4 句 Know me, know my, know I 有没有可能是 No me, no my, no I。按不二论的自我探询读 Know 是通的，所以我没动",
    "没改但想问：第 19 到 20 句 Gold shape, this ring, all crown 读着像 Gold shapes this ring, this crown。意思上更顺，但 all crown 也可能是故意的，所以我没动"
   ]
+ },
+ "behind-the-veil": {
+  "title": "无知之幕",
+  "hook": "如果你不知道自己会是谁",
+  "hook15": "如果你不知道自己会是谁",
+  "note": "无知之幕是美国哲学家约翰·罗尔斯在《正义论》里设计的思想实验：让你在不知道自己将会是谁的前提下，去定这个社会的规则。你不知道自己会生在什么家庭、有没有钱、健不健康、是男是女。罗尔斯说，只有在这种条件下定出来的规则才算公正，因为你没法替自己开后门。这首歌把这个实验直接丢给听的人：幕布背后，你会怎么选。",
+  "tag": "#无知之幕",
+  "note_for_friend": "角度建议：中文互联网现成的那句「投胎是门技术活」就是无知之幕的反面，从这里切入最顺；或者从「出身」「阶层固化」「小镇做题家」切入。互动性很强，可以直接在评论区问「幕布背后你会怎么选」。罗尔斯、《正义论》、无知之幕、原初状态、差别原则都是通行中译名。要流量的话 #阶层固化 #社会学 比 #无知之幕 大得多。",
+  "needs_jordans_ear": [
+   "第 8 句 Revealing a world built to a stand 读不太通。听上去可能是 built to understand（接后面那句 It is empathy's game 很顺）或者 built to withstand，两个都押 demand 的韵。我拿不准是哪一个，所以没改英文，也没进 lyric-fixes.json，中文写成「站得住的世界」，两种读法都兜得住"
+  ]
  }
 }
