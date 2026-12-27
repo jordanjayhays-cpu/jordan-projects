@@ -122,9 +122,10 @@
   "Power vs Peace",
   "The System Can't See Itself",
   "Bridge Collapse",
-  "Brave New World"
+  "Brave New World",
+  "Consumersim is Slavery"
  ],
- "last_scheduled_date": "2026-12-31",
+ "last_scheduled_date": "2027-01-01",
  "reddit_posted": [
   "bayanihan",
   "memento-mori",
@@ -284,6 +285,7 @@
   "2026-12-28": "power-vs-peace",
   "2026-12-29": "the-system-cant-see-itself",
   "2026-12-30": "bridge-collapse",
-  "2026-12-31": "brave-new-world"
+  "2026-12-31": "brave-new-world",
+  "2027-01-01": "consumersim-is-slavery"
  }
 }
