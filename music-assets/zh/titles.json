@@ -857,5 +857,17 @@
   "needs_jordans_ear": [
    "第 8 句 Revealing a world built to a stand 读不太通。听上去可能是 built to understand（接后面那句 It is empathy's game 很顺）或者 built to withstand，两个都押 demand 的韵。我拿不准是哪一个，所以没改英文，也没进 lyric-fixes.json，中文写成「站得住的世界」，两种读法都兜得住"
   ]
+ },
+ "worship-of-us": {
+  "title": "集体欢腾",
+  "hook": "我们拜的，会不会是我们自己",
+  "hook15": "我们拜的，会不会是我们自己",
+  "note": "法国社会学家涂尔干在《宗教生活的基本形式》里提出过一个概念叫「集体欢腾」：一群人一起做同一件事的时候，会涌起一种说不清的激动，那一刻他们以为自己碰到了神圣。涂尔干的结论很狠：人们敬拜的其实是聚在一起的人群本身，是社会把自己神化了。演唱会、球场、庙会、跨年倒数，都是同一套机制。这首歌把这个问题直接唱出来。",
+  "tag": "#集体欢腾",
+  "note_for_friend": "角度建议：这几天正好跨年，倒数那一刻的人群就是最现成的例子，时效性很好，建议赶在 12/31 前后发。别的切口：演唱会、球迷、年轻人去寺庙上香、「氛围感」。涂尔干、《宗教生活的基本形式》、集体欢腾都是通行中译名。要流量的话 #跨年 #演唱会 比 #集体欢腾 大得多。",
+  "needs_jordans_ear": [
+   "第 1 句 We touch or something innate 已改成 We touch on something innate 并写进 lyric-fixes.json，touch or something 不是英文说法，touch on something 才是，接下面那句 A human bond, we exaggerate 也顺。很有把握，但还是请你听一下",
+   "没改但想问：第 8 句 joy in the collected face 听着像 collective face，意思上更贴涂尔干那套。collected face 本身也讲得通，所以我没动"
+  ]
  }
 }
