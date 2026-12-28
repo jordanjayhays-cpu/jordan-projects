@@ -646,5 +646,31 @@
    "now": "We touch on something innate",
    "why": "'touch or something' is not English; the idiom is 'touch on something', and the line pairs with 'A human bond, we exaggerate'."
   }
+ ],
+ "power-vs-peace": [
+  {
+   "i": 4,
+   "was": "peace, piculate, chase the",
+   "now": "peace, pick a lane, chase the",
+   "why": "'piculate' is not a word. The stanza rhymes on lane, flame, pains, brain, name, and 'pick a lane' is followed immediately by the two lanes: chase the crowd or guard the flame."
+  },
+  {
+   "i": 7,
+   "was": "wins, come brain, gain the",
+   "now": "wins, calm brain, gain the",
+   "why": "'come brain' is not English. The line is a parallel: big wins, big pains / small wins, calm brain."
+  },
+  {
+   "i": 9,
+   "was": "Forms, metal markets,",
+   "now": "Farms, metal, markets,",
+   "why": "The song is Rousseau's Discourse on Inequality, where agriculture and metallurgy are named as the origin of inequality. Farms, metal, markets is the progression that leads to 'more stuff, more rules'."
+  },
+  {
+   "i": 11,
+   "was": "Mind versus yours, jobs, guild,",
+   "now": "Mine versus yours, jobs, guild,",
+   "why": "'Mind versus yours' is ungrammatical. Mine versus yours is property, which is the thesis of the same Discourse: the first man to enclose a piece of ground and say this is mine."
+  }
  ]
 }

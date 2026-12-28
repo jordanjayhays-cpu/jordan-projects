@@ -869,5 +869,17 @@
    "第 1 句 We touch or something innate 已改成 We touch on something innate 并写进 lyric-fixes.json，touch or something 不是英文说法，touch on something 才是，接下面那句 A human bond, we exaggerate 也顺。很有把握，但还是请你听一下",
    "没改但想问：第 8 句 joy in the collected face 听着像 collective face，意思上更贴涂尔干那套。collected face 本身也讲得通，所以我没动"
   ]
+ },
+ "power-vs-peace": {
+  "title": "权力还是安宁",
+  "hook": "你要权力，还是要安宁",
+  "hook15": "你要权力，还是要安宁",
+  "note": "卢梭在《论人类不平等的起源和基础》里追问过一件事：不平等是从哪天开始的。他的答案是农业和冶金，有了地要圈、有了铁要争，而第一个把一块地围起来说「这是我的」、又恰好有人信了的人，就是不平等真正的起点。后来大家签下社会契约，把这套秩序写成了纸面上的合法。这首歌走的就是这条线，从圈地一路走到高楼。",
+  "tag": "#卢梭",
+  "note_for_friend": "角度建议：卢梭那句「人生而自由，却无往不在枷锁之中」在中文互联网认知度极高，可以直接拿来当开场；或者用「第一个圈地的人」这个画面，接房子、地段、学区这类话题。《社会契约论》和《论人类不平等的起源和基础》都有通行中译本。钩子本身是个二选一的问题，适合放评论区投票。要流量的话 #内卷 #阶层固化 比 #卢梭 大。",
+  "needs_jordans_ear": [
+   "这首转录错得比较多，我改了四处并写进 lyric-fixes.json，都是按押韵和卢梭的论证推的，请你听一遍确认：第 5 句 piculate 改成 pick a lane（piculate 不是词，整段押 lane/flame/pains/brain/name，而且下一句紧接着就是那两条路 chase the crowd or guard the flame）；第 8 句 come brain 改成 calm brain（big wins big pains 对 small wins calm brain）；第 10 句 Forms, metal markets 改成 Farms, metal, markets（卢梭把农业和冶金点名为不平等的起点，接后面 more stuff more rules 才通）；第 12 句 Mind versus yours 改成 Mine versus yours（Mind versus yours 不合语法，Mine versus yours 就是「这是我的」那条主线）",
+   "没改但想问：第 1 句 Come and be and show 我听不出来是什么，中文写得比较模糊；第 15 句 poor want to turn 可能是 poor want their turn，中文用了「翻身」，两种读法都兜得住"
+  ]
  }
 }
