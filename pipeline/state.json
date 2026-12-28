@@ -123,9 +123,10 @@
   "The System Can't See Itself",
   "Bridge Collapse",
   "Brave New World",
-  "Consumersim is Slavery"
+  "Consumersim is Slavery",
+  "Fitness Beats Truth"
  ],
- "last_scheduled_date": "2027-01-01",
+ "last_scheduled_date": "2027-01-02",
  "reddit_posted": [
   "bayanihan",
   "memento-mori",
@@ -286,6 +287,7 @@
   "2026-12-29": "the-system-cant-see-itself",
   "2026-12-30": "bridge-collapse",
   "2026-12-31": "brave-new-world",
-  "2027-01-01": "consumersim-is-slavery"
+  "2027-01-01": "consumersim-is-slavery",
+  "2027-01-02": "fitness-beats-truth"
  }
 }
