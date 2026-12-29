@@ -1,0 +1,364 @@
+{
+  "_warning": "Labels are keyword rules written by Claude, not listener self-reports and not a validated instrument. Themes, reasons and characteristics are computed on substantive rows only; the denominator is stated on every block.",
+  "n_comments": 7948,
+  "n_substantive_youtube_DENOMINATOR": 3127,
+  "_denominator_note": "All theme, reason, characteristic and flag percentages use YouTube substantive on-topic rows only (n=3127). Measured theme precision there is about 72%; across all platforms it is about 53%.",
+  "n_off_topic_excluded": 2969,
+  "collected": [
+    "2026-11-30"
+  ],
+  "by_platform": {
+    "YouTube": 4498,
+    "TikTok": 896,
+    "Reddit": 2554
+  },
+  "n_sources": 2635,
+  "sample_order": {
+    "top": 2700,
+    "newest": 1798,
+    "search": 896,
+    "csearch": 2554
+  },
+  "content_type_pct_of_all": {
+    "substantive": 67.6,
+    "quotation": 16.3,
+    "low_information": 11.2,
+    "time_stamp": 4.8
+  },
+  "content_type_counts": {
+    "substantive": 5376,
+    "quotation": 1295,
+    "low_information": 892,
+    "time_stamp": 385
+  },
+  "theme_pct_of_substantive": {
+    "unclassified": 71.9,
+    "grief or loss": 5.4,
+    "admiration of craft": 4.9,
+    "time and the self that changed": 4.4,
+    "mental health": 2.6,
+    "family or parenthood": 2.4,
+    "loneliness or feeling unseen": 1.8,
+    "gratitude": 1.5,
+    "addiction or recovery": 1.0,
+    "love or heartbreak": 1.0,
+    "politics, society or justice": 0.9,
+    "money, work or status": 0.6,
+    "struggle and perseverance": 0.6,
+    "humour": 0.6,
+    "criticism or dislike": 0.3,
+    "identity and self worth": 0.2
+  },
+  "primary_reason_pct_of_substantive": {
+    "unclassified": 81.3,
+    "emotional release": 4.3,
+    "admiration of craft": 3.8,
+    "it describes my own situation": 3.1,
+    "the meaning changed on re-listen": 1.5,
+    "it got me through something": 1.5,
+    "practical use or a lesson": 1.4,
+    "it makes me feel understood": 1.1,
+    "it marks a life event": 0.9,
+    "respect for vulnerability": 0.7,
+    "recommending it to someone": 0.2
+  },
+  "any_mention_reason_pct_of_substantive": {
+    "emotional release": 5.0,
+    "admiration of craft": 4.6,
+    "it describes my own situation": 3.1,
+    "practical use or a lesson": 2.5,
+    "it got me through something": 2.2,
+    "the meaning changed on re-listen": 1.6,
+    "respect for vulnerability": 1.3,
+    "it marks a life event": 1.2,
+    "it makes me feel understood": 1.2,
+    "recommending it to someone": 0.4
+  },
+  "characteristic_pct_of_substantive": {
+    "not stated": 94.9,
+    "production and sound": 1.3,
+    "storytelling": 1.2,
+    "honesty and vulnerability": 0.9,
+    "delivery and voice": 0.7,
+    "wordplay and rhyme": 0.6,
+    "simplicity": 0.3,
+    "layers found on re-listen": 0.1
+  },
+  "sentiment_pct_of_substantive": {
+    "neutral": 84.6,
+    "positive": 14.8,
+    "negative": 0.4,
+    "mixed": 0.2
+  },
+  "flags_pct_of_substantive": {
+    "awareness_evidence": 1.3,
+    "repeat_listen": 2.6,
+    "sharing_evidence": 0.4
+  },
+  "by_platform_detail": {
+    "Reddit": {
+      "n": 2554,
+      "n_substantive": 303,
+      "pct_substantive": 11.9,
+      "median_chars": 753,
+      "content_type": {
+        "substantive": 1663,
+        "quotation": 891
+      },
+      "top_themes": {
+        "mental health": 62,
+        "grief or loss": 57,
+        "unclassified": 57,
+        "admiration of craft": 32,
+        "time and the self that changed": 22
+      },
+      "top_reasons": {
+        "it describes my own situation": 86,
+        "admiration of craft": 83,
+        "unclassified": 63,
+        "emotional release": 17,
+        "it got me through something": 14
+      },
+      "awareness_pct": 7.9
+    },
+    "TikTok": {
+      "n": 896,
+      "n_substantive": 10,
+      "pct_substantive": 1.1,
+      "median_chars": 27,
+      "content_type": {
+        "substantive": 586,
+        "low_information": 292,
+        "quotation": 18
+      },
+      "top_themes": {
+        "unclassified": 7,
+        "admiration of craft": 2,
+        "struggle and perseverance": 1
+      },
+      "top_reasons": {
+        "unclassified": 9,
+        "admiration of craft": 1
+      },
+      "awareness_pct": 0.0
+    },
+    "YouTube": {
+      "n": 4498,
+      "n_substantive": 3127,
+      "pct_substantive": 69.5,
+      "median_chars": 56,
+      "content_type": {
+        "substantive": 3127,
+        "low_information": 600,
+        "quotation": 386,
+        "time_stamp": 385
+      },
+      "top_themes": {
+        "unclassified": 2249,
+        "grief or loss": 168,
+        "admiration of craft": 153,
+        "time and the self that changed": 138,
+        "mental health": 82
+      },
+      "top_reasons": {
+        "unclassified": 2542,
+        "emotional release": 136,
+        "admiration of craft": 120,
+        "it describes my own situation": 98,
+        "the meaning changed on re-listen": 46
+      },
+      "awareness_pct": 1.3
+    }
+  },
+  "youtube_by_artist": {
+    "Eminem": {
+      "n": 499,
+      "n_substantive": 327,
+      "pct_substantive": 65.5,
+      "median_chars": 52,
+      "pct_time_stamp": 12.6,
+      "awareness_pct_of_sub": 0.9,
+      "repeat_pct_of_sub": 3.7,
+      "top_themes": {
+        "unclassified": 225,
+        "admiration of craft": 23,
+        "time and the self that changed": 21,
+        "grief or loss": 14
+      },
+      "top_reasons": {
+        "unclassified": 248,
+        "emotional release": 22,
+        "admiration of craft": 20,
+        "it describes my own situation": 11
+      }
+    },
+    "J. Cole": {
+      "n": 500,
+      "n_substantive": 350,
+      "pct_substantive": 70.0,
+      "median_chars": 53,
+      "pct_time_stamp": 10.6,
+      "awareness_pct_of_sub": 1.1,
+      "repeat_pct_of_sub": 4.3,
+      "top_themes": {
+        "unclassified": 253,
+        "family or parenthood": 26,
+        "admiration of craft": 17,
+        "grief or loss": 12
+      },
+      "top_reasons": {
+        "unclassified": 282,
+        "admiration of craft": 20,
+        "emotional release": 18,
+        "it describes my own situation": 9
+      }
+    },
+    "Kendrick Lamar": {
+      "n": 500,
+      "n_substantive": 379,
+      "pct_substantive": 75.8,
+      "median_chars": 62,
+      "pct_time_stamp": 1.6,
+      "awareness_pct_of_sub": 2.6,
+      "repeat_pct_of_sub": 2.1,
+      "top_themes": {
+        "unclassified": 293,
+        "grief or loss": 26,
+        "admiration of craft": 20,
+        "mental health": 8
+      },
+      "top_reasons": {
+        "unclassified": 303,
+        "admiration of craft": 24,
+        "emotional release": 15,
+        "it describes my own situation": 12
+      }
+    },
+    "Kid Cudi": {
+      "n": 500,
+      "n_substantive": 377,
+      "pct_substantive": 75.4,
+      "median_chars": 57,
+      "pct_time_stamp": 7.8,
+      "awareness_pct_of_sub": 1.1,
+      "repeat_pct_of_sub": 1.9,
+      "top_themes": {
+        "unclassified": 257,
+        "time and the self that changed": 25,
+        "grief or loss": 22,
+        "mental health": 13
+      },
+      "top_reasons": {
+        "unclassified": 295,
+        "it describes my own situation": 23,
+        "emotional release": 17,
+        "the meaning changed on re-listen": 11
+      }
+    },
+    "Lil Wayne": {
+      "n": 500,
+      "n_substantive": 349,
+      "pct_substantive": 69.8,
+      "median_chars": 50,
+      "pct_time_stamp": 10.0,
+      "awareness_pct_of_sub": 0.6,
+      "repeat_pct_of_sub": 3.7,
+      "top_themes": {
+        "unclassified": 247,
+        "admiration of craft": 32,
+        "time and the self that changed": 30,
+        "loneliness or feeling unseen": 10
+      },
+      "top_reasons": {
+        "unclassified": 303,
+        "admiration of craft": 12,
+        "the meaning changed on re-listen": 6,
+        "it describes my own situation": 6
+      }
+    },
+    "Mac Miller": {
+      "n": 500,
+      "n_substantive": 329,
+      "pct_substantive": 65.8,
+      "median_chars": 59,
+      "pct_time_stamp": 7.0,
+      "awareness_pct_of_sub": 0.9,
+      "repeat_pct_of_sub": 1.5,
+      "top_themes": {
+        "unclassified": 216,
+        "grief or loss": 59,
+        "admiration of craft": 11,
+        "gratitude": 10
+      },
+      "top_reasons": {
+        "unclassified": 261,
+        "emotional release": 22,
+        "admiration of craft": 10,
+        "it got me through something": 9
+      }
+    },
+    "NF": {
+      "n": 499,
+      "n_substantive": 346,
+      "pct_substantive": 69.3,
+      "median_chars": 66,
+      "pct_time_stamp": 6.8,
+      "awareness_pct_of_sub": 1.2,
+      "repeat_pct_of_sub": 2.9,
+      "top_themes": {
+        "unclassified": 235,
+        "grief or loss": 18,
+        "mental health": 16,
+        "family or parenthood": 16
+      },
+      "top_reasons": {
+        "unclassified": 265,
+        "emotional release": 22,
+        "it describes my own situation": 17,
+        "admiration of craft": 14
+      }
+    },
+    "Russ": {
+      "n": 500,
+      "n_substantive": 322,
+      "pct_substantive": 64.4,
+      "median_chars": 49,
+      "pct_time_stamp": 16.6,
+      "awareness_pct_of_sub": 2.2,
+      "repeat_pct_of_sub": 2.2,
+      "top_themes": {
+        "unclassified": 244,
+        "time and the self that changed": 18,
+        "love or heartbreak": 16,
+        "admiration of craft": 11
+      },
+      "top_reasons": {
+        "unclassified": 269,
+        "it describes my own situation": 10,
+        "emotional release": 9,
+        "respect for vulnerability": 8
+      }
+    },
+    "Stromae": {
+      "n": 500,
+      "n_substantive": 348,
+      "pct_substantive": 69.6,
+      "median_chars": 59,
+      "pct_time_stamp": 4.0,
+      "awareness_pct_of_sub": 0.9,
+      "repeat_pct_of_sub": 1.1,
+      "top_themes": {
+        "unclassified": 279,
+        "admiration of craft": 15,
+        "time and the self that changed": 15,
+        "politics, society or justice": 8
+      },
+      "top_reasons": {
+        "unclassified": 316,
+        "admiration of craft": 13,
+        "emotional release": 6,
+        "the meaning changed on re-listen": 3
+      }
+    }
+  }
+}
