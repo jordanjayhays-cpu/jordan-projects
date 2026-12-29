@@ -672,5 +672,19 @@
    "now": "Mine versus yours, jobs, guild,",
    "why": "'Mind versus yours' is ungrammatical. Mine versus yours is property, which is the thesis of the same Discourse: the first man to enclose a piece of ground and say this is mine."
   }
+ ],
+ "the-system-cant-see-itself": [
+  {
+   "i": 8,
+   "was": "Go to whisper from",
+   "now": "Gödel whispers from",
+   "why": "'Go to whisper from the edge of the page' is not English. The stanza is axioms, consistency and truths that cannot be captured, so this is Gödel, which 'Go to' is phonetically. The serif font has the o-umlaut glyph, checked."
+  },
+  {
+   "i": 11,
+   "was": "Axems tight,",
+   "now": "Axioms tight,",
+   "why": "'Axems' is not a word, and the next line is 'consistency clean'."
+  }
  ]
 }

@@ -881,5 +881,17 @@
    "这首转录错得比较多，我改了四处并写进 lyric-fixes.json，都是按押韵和卢梭的论证推的，请你听一遍确认：第 5 句 piculate 改成 pick a lane（piculate 不是词，整段押 lane/flame/pains/brain/name，而且下一句紧接着就是那两条路 chase the crowd or guard the flame）；第 8 句 come brain 改成 calm brain（big wins big pains 对 small wins calm brain）；第 10 句 Forms, metal markets 改成 Farms, metal, markets（卢梭把农业和冶金点名为不平等的起点，接后面 more stuff more rules 才通）；第 12 句 Mind versus yours 改成 Mine versus yours（Mind versus yours 不合语法，Mine versus yours 就是「这是我的」那条主线）",
    "没改但想问：第 1 句 Come and be and show 我听不出来是什么，中文写得比较模糊；第 15 句 poor want to turn 可能是 poor want their turn，中文用了「翻身」，两种读法都兜得住"
   ]
+ },
+ "the-system-cant-see-itself": {
+  "title": "系统看不见自己",
+  "hook": "再严密的系统，也证明不了自己",
+  "hook15": "再严密的系统，也证明不了自己",
+  "note": "1931 年，二十五岁的哥德尔证明了一件让整个数学界愣住的事：任何一个足够强、又不自相矛盾的系统里，都存在它自己证不出来的真命题，而且这个系统没办法证明自己不矛盾。这就是「不完备定理」。五年后图灵给出了同一件事的计算机版本，没有任何程序能判断所有程序会不会停下来，也就是「停机问题」。这首歌唱的是这两个结论共同指向的那句话。",
+  "tag": "#哥德尔",
+  "note_for_friend": "角度建议：现在最好用的切口是 AI，机器能不能认识自己、能不能判断自己会不会出错，哥德尔和图灵在九十年前就把边界画出来了，这类内容现在很吃香。或者从《哥德尔、艾舍尔、巴赫》切入，侯世达这本书中译本在国内读者里名气很大。不完备定理、停机问题、哥德尔、图灵都是通行中译名。标题没有用「不完备定理」而用了「系统看不见自己」，因为后者不需要数学背景就能读懂，概念说明里再把术语给出来。",
+  "needs_jordans_ear": [
+   "两处已写进 lyric-fixes.json：第 9 句 Go to whisper from 改成 Gödel whispers from（Go to whisper 不是英文，整段讲公理、一致性、抓不住的真命题，只能是哥德尔，发音也对得上；字体有 ö 这个字形，我验过了）；第 12 句 Axems tight 改成 Axioms tight（Axems 不是词，下一句就是 consistency clean）。都很有把握，请你听一遍",
+   "没改但想问：第 17 到 18 句 some questions and faces just leave it caught，听着像 some questions it faces just leave it caught，意思上更顺。and 和 it 发音差得有点远，所以我没动"
+  ]
  }
 }
