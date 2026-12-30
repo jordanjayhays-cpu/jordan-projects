@@ -125,9 +125,10 @@
   "Brave New World",
   "Consumersim is Slavery",
   "Fitness Beats Truth",
-  "Stranger"
+  "Stranger",
+  "Show me the Incentives"
  ],
- "last_scheduled_date": "2027-01-03",
+ "last_scheduled_date": "2027-01-04",
  "reddit_posted": [
   "bayanihan",
   "memento-mori",
@@ -290,6 +291,7 @@
   "2026-12-31": "brave-new-world",
   "2027-01-01": "consumersim-is-slavery",
   "2027-01-02": "fitness-beats-truth",
-  "2027-01-03": "stranger"
+  "2027-01-03": "stranger",
+  "2027-01-04": "show-me-the-incentives"
  }
 }
