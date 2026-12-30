@@ -893,5 +893,16 @@
    "两处已写进 lyric-fixes.json：第 9 句 Go to whisper from 改成 Gödel whispers from（Go to whisper 不是英文，整段讲公理、一致性、抓不住的真命题，只能是哥德尔，发音也对得上；字体有 ö 这个字形，我验过了）；第 12 句 Axems tight 改成 Axioms tight（Axems 不是词，下一句就是 consistency clean）。都很有把握，请你听一遍",
    "没改但想问：第 17 到 18 句 some questions and faces just leave it caught，听着像 some questions it faces just leave it caught，意思上更顺。and 和 it 发音差得有点远，所以我没动"
   ]
+ },
+ "bridge-collapse": {
+  "title": "桥塌了",
+  "hook": "我们只听自己想听的",
+  "hook15": "我们只听自己想听的",
+  "note": "美国法学家桑斯坦做过一个实验：把观点相近的人放在一起讨论，讨论完他们的立场普遍比进来的时候更极端。这个现象叫「群体极化」，它解释了为什么回音室里的人不是单纯变固执，而是一步步走远。歌名里的桥，就是两边本来还能走过去的那段路。最后那句「分裂的屋子守不住」用的是林肯那句老话：一座自己跟自己分裂的房子，站不住。",
+  "tag": "#群体极化",
+  "note_for_friend": "角度建议：中文里现成的那句「屁股决定脑袋」就是这首歌讲的事，或者从「立场先行」「饭圈化」切入，都很好用。群体极化、回音室、信息茧房、桑斯坦都是通行中译名。要流量的话 #信息茧房 #内耗 比 #群体极化 大。注意这首的转录中段坏得比较厉害，见下面那条，发之前最好等 Jordan 确认。",
+  "needs_jordans_ear": [
+   "这首中段四句转录坏得很厉害，我一处都没改，也没进 lyric-fixes.json，因为每个读法我都没把握：第 13 句 yeah to post-stretch the、第 14 句 bonwers out、第 15 句 silence replaced by screaming bow、第 16 句 no chef floor no room。我的猜测分别是 post-truth stretch、bounds are out、screaming bouts（也可能是 screaming bots，讲网络对立反而更贴）、no shared floor，但都只是猜。中文这几句我写得比较松，只走意思不咬字，第 16 句的中文按 shared floor 来写的。这一首和 Voltaire's Vision 一样，值得你直接把歌词发我，比我猜快得多"
+  ]
  }
 }
