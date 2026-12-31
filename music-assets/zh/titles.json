@@ -904,5 +904,18 @@
   "needs_jordans_ear": [
    "这首中段四句转录坏得很厉害，我一处都没改，也没进 lyric-fixes.json，因为每个读法我都没把握：第 13 句 yeah to post-stretch the、第 14 句 bonwers out、第 15 句 silence replaced by screaming bow、第 16 句 no chef floor no room。我的猜测分别是 post-truth stretch、bounds are out、screaming bouts（也可能是 screaming bots，讲网络对立反而更贴）、no shared floor，但都只是猜。中文这几句我写得比较松，只走意思不咬字，第 16 句的中文按 shared floor 来写的。这一首和 Voltaire's Vision 一样，值得你直接把歌词发我，比我猜快得多"
   ]
+ },
+ "brave-new-world": {
+  "title": "美丽新世界",
+  "hook": "选择多得像海，意义薄得像雾",
+  "hook15": "选择多得像海，意义薄得像雾",
+  "note": "赫胥黎 1932 年写《美丽新世界》的时候，想象的不是一个靠恐惧统治的社会，而是一个让你爽到不想反抗的社会：有药、有娱乐、有源源不断的选择，没有痛苦，于是也没有了深度。后来波兹曼在《娱乐至死》里把这件事说得更直白：奥威尔怕的是书被禁掉，赫胥黎怕的是根本没人想读书。这首歌唱的是后面这一种。",
+  "tag": "#娱乐至死",
+  "note_for_friend": "角度建议：「娱乐至死」和「奶头乐」本身就是中文互联网的常用词，直接拿来当标题党都行；或者从「选择困难」「刷不完的推荐」切入。《美丽新世界》《娱乐至死》都有通行中译本，赫胥黎、波兹曼、奥威尔都是通行译名。奥威尔对赫胥黎那个对比是波兹曼在《娱乐至死》前言里写的，不是我编的，可以放心引。",
+  "needs_jordans_ear": [
+   "第 13 句 rolls 改成 roles 并写进 lyric-fixes.json，同音词，后面紧接着 locked early, gratitude trained，讲的是赫胥黎那套种姓和睡眠教育，所以是社会角色不是面包卷。很有把握",
+   "没改但想问：第 11 句 are loud silence of death，听着像 silence and depth（廉价的刺激是吵的，安静和深度卖不动），和前面 catharsis is costly 正好对仗，发音也很近。但 silence of death 本身也能当意象读，所以我没动。中文那句我写成「而安静，没法卖给一群人」，两种读法都兜得住",
+   "没改但想问：第 16 到 17 句 with the labels pre-stained with ceilings are genetic，with ceilings are genetic 不合语法，可能是 our ceilings are genetic 之类的，我听不准"
+  ]
  }
 }
