@@ -917,5 +917,16 @@
    "没改但想问：第 11 句 are loud silence of death，听着像 silence and depth（廉价的刺激是吵的，安静和深度卖不动），和前面 catharsis is costly 正好对仗，发音也很近。但 silence of death 本身也能当意象读，所以我没动。中文那句我写成「而安静，没法卖给一群人」，两种读法都兜得住",
    "没改但想问：第 16 到 17 句 with the labels pre-stained with ceilings are genetic，with ceilings are genetic 不合语法，可能是 our ceilings are genetic 之类的，我听不准"
   ]
+ },
+ "consumersim-is-slavery": {
+  "title": "新的锁链",
+  "hook": "你以为你选了这种生活",
+  "hook15": "你以为你选了这种生活",
+  "note": "法国社会学家鲍德里亚在《消费社会》里说，我们买的早就不是东西本身，而是它代表的身份和意义，所以消费永远不会满足，因为符号可以无限生产。这首歌把这件事接到一段具体的历史上：八十年代里根和撒切尔那一轮转向之后，歌里说，政治许诺的重点从「好工作」换成了「低价格」，公民的位置被消费者顶掉了。",
+  "tag": "#消费主义",
+  "note_for_friend": "角度建议：「消费主义陷阱」「反消费主义」「断舍离」「消费降级」都是现成的中文话题，从哪个切都行；钩子那句「你以为你选了这种生活」很适合放标题。鲍德里亚《消费社会》有通行中译本。注意概念说明里「好工作换成低价格」那一句我写明了是「歌里说」，因为那是这首歌的论点，不是我替它背书的事实。英文歌名 Consumersim 少了一个字母，是发行时的拼写，视频故意照搬以和 Spotify、Apple 对上，中文标题不受影响。",
+  "needs_jordans_ear": [
+   "第 18 到 19 句 consumer so free to mess flare 读不通。听上去可能是 so free to express flair（flair 和上一句的 fair 押韵，意思也接得上加冕消费者那一段），但我没把握，所以英文没动，也没进 lyric-fixes.json。中文写成「自由到可以随便张扬」，按 express flair 的意思走但没咬字"
+  ]
  }
 }
