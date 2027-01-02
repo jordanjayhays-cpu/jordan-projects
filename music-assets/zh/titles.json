@@ -928,5 +928,16 @@
   "needs_jordans_ear": [
    "第 18 到 19 句 consumer so free to mess flare 读不通。听上去可能是 so free to express flair（flair 和上一句的 fair 押韵，意思也接得上加冕消费者那一段），但我没把握，所以英文没动，也没进 lyric-fixes.json。中文写成「自由到可以随便张扬」，按 express flair 的意思走但没咬字"
   ]
+ },
+ "fitness-beats-truth": {
+  "title": "不是世界，是界面",
+  "hook": "进化选的是活下去，不是看清楚",
+  "hook15": "进化选的是活下去，不是看清楚",
+  "note": "认知科学家唐纳德·霍夫曼提出过一个很反直觉的结论：进化筛选的是「能不能活下去」，不是「看得准不准」，而且在他的模型里，看得越准的生物反而先被淘汰，因为精确地描述世界太费算力。所以我们看到的并不是世界本身，更像电脑桌面上的图标：图标不是文件，但你靠它就能把事办完。这首歌唱的就是这个落差。",
+  "tag": "#认知科学",
+  "note_for_friend": "角度建议：「桌面图标」那个比喻最好用，一句话就能讲明白，适合做开场；或者从 VR、AI、滤镜这些现在的东西切进去，说我们本来就一直活在界面里。霍夫曼的中文名是唐纳德·霍夫曼，通行译名。注意我没有引他那本书的中文书名，因为我没法确认国内是否有通行译本，只写了他的结论本身，你如果知道书名可以补上。",
+  "needs_jordans_ear": [
+   "这首只有十句，但有三处我拿不准，一处都没改：第 2 和第 10 句 we just see it right（读不太通，可能是 see it right enough 的意思，也可能我听错了）；第 4 句 lives in a different site（可能是 sight 或者 light，light 和上一句的 right 押韵，英文也更顺）；第 6 句 think humans broke the wall（broke the wall 有点怪）。每一处按转录读都还算能读，所以我没动英文"
+  ]
  }
 }
