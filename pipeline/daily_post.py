@@ -60,9 +60,22 @@ def ensure_deps():
         missing_fonts.append("fonts-noto-cjk")
     if not os.path.exists("/usr/share/fonts/truetype/noto/NotoSerifDevanagari-Regular.ttf"):
         missing_fonts.append("fonts-noto-core")  # also carries NotoNaskhArabic
+    if not os.path.exists("/usr/share/fonts/truetype/noto/NotoSerifHebrew-Regular.ttf"):
+        missing_fonts.append("fonts-noto-core")
+    # Right-to-left text needs these two, and a missing one fails silently:
+    # kinetic_render catches the ImportError and draws the glyphs in the wrong
+    # order rather than crashing the daily run. Both were absent after a
+    # container rebuild and nobody noticed until a Hebrew title came up.
+    try:
+        import bidi.algorithm  # noqa
+        import arabic_reshaper  # noqa
+    except Exception:
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "-q",
+                               "python-bidi", "arabic-reshaper"])
     if missing_fonts:
         subprocess.call(["sudo", "apt-get", "update", "-qq"])
-        subprocess.call(["sudo", "apt-get", "install", "-y", "-qq", *missing_fonts])
+        subprocess.call(["sudo", "apt-get", "install", "-y", "-qq",
+                         *sorted(set(missing_fonts))])
 
 def http_json(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), context=CTX, timeout=30) as r:

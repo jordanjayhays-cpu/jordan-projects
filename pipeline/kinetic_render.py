@@ -54,6 +54,12 @@ DEVA = "/usr/share/fonts/truetype/noto/NotoSerifDevanagari-Regular.ttf"
 # family, closest to the template. apt-get install -y fonts-noto-core and
 # python3 -m pip install arabic-reshaper python-bidi.
 ARAB = "/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf"
+# Hebrew has the same right-to-left problem as Arabic but not the shaping one:
+# letters do not change form by position, so python-bidi alone is enough. DejaVu
+# has no Hebrew at all, so without this the text is empty boxes. Caught on
+# 2027-01-02 on "אין סוף (The Infinite)", five days before that track was due to
+# publish, the same margin as the Devanagari and Arabic catches above.
+HEBR = "/usr/share/fonts/truetype/noto/NotoSerifHebrew-Regular.ttf"
 
 # The end card is cover, title, gold rule, wordmark — no link, no crown — for
 # every language now. An env var rather than another positional argument,
@@ -79,16 +85,29 @@ def has_arabic(text):
                for c in str(text))
 
 
-def shape_arabic(text):
-    """Contextual letterforms plus right-to-left order, or text unchanged."""
-    if not has_arabic(text):
+def has_hebrew(text):
+    return any("\u0590" <= c <= "\u05ff" or "\ufb1d" <= c <= "\ufb4f"
+               for c in str(text))
+
+
+def shape_rtl(text):
+    """Right-to-left order, plus contextual letterforms for Arabic.
+
+    Arabic needs both: its letters change shape by position. Hebrew needs only
+    the reorder. Either way Pillow draws left to right, so the bidi pass has to
+    happen before the glyphs reach it.
+    """
+    arab, hebr = has_arabic(text), has_hebrew(text)
+    if not (arab or hebr):
         return text
     try:
-        import arabic_reshaper
         from bidi.algorithm import get_display
-        return get_display(arabic_reshaper.reshape(text))
+        if arab:
+            import arabic_reshaper
+            return get_display(arabic_reshaper.reshape(text))
+        return get_display(text)
     except Exception:
-        # Unshaped Arabic is wrong, but a crashed daily render is worse.
+        # Unordered RTL text is wrong, but a crashed daily render is worse.
         return text
 
 
@@ -101,6 +120,8 @@ def font(size, text=""):
         return ImageFont.truetype(DEVA, size)
     if text and has_arabic(text) and os.path.exists(ARAB):
         return ImageFont.truetype(ARAB, size)
+    if text and has_hebrew(text) and os.path.exists(HEBR):
+        return ImageFont.truetype(HEBR, size)
     return ImageFont.truetype(SERIF, size)
 
 def ease(t):  # smooth in-out
@@ -124,6 +145,7 @@ def script_runs(text):
         if c.isspace(): return None      # neutral: joins the current run
         if has_devanagari(c): return "deva"
         if has_arabic(c): return "arab"
+        if has_hebrew(c): return "hebr"
         return "latin"
     runs, cur, cur_kind = [], "", None
     for ch in str(text):
@@ -135,7 +157,7 @@ def script_runs(text):
             cur_kind = k
     if cur:
         runs.append(cur)
-    return [shape_arabic(r) for r in runs]
+    return [shape_rtl(r) for r in runs]
 
 
 def measure(d, text, size):
